@@ -1,0 +1,19 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.python-version
+
+# Django
+*.log
+staticfiles/
+media/
+db.sqlite3
+
+# Environment / secrets
+.env
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
