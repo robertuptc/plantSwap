@@ -7,7 +7,7 @@ __pycache__/
 # Django
 *.log
 staticfiles/
-media/
+/media_uploads/
 db.sqlite3
 
 # Environment / secrets

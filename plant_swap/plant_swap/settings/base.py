@@ -110,6 +110,9 @@ STORAGES = {
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media_uploads"
+
 AWS_ACCESS_KEY_ID = env("MINIO_ACCESS_KEY", default="plantswap")
 AWS_SECRET_ACCESS_KEY = env("MINIO_SECRET_KEY", default="plantswap_dev_key")
 AWS_STORAGE_BUCKET_NAME = env("MINIO_BUCKET", default="plantswap-media")
