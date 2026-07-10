@@ -10,7 +10,6 @@ class Profile(models.Model):
     """
     Extends Django's User with public-facing profile data.
     allauth owns the User record (email, password, passkeys, MFA).
-    Everything here is what the app itself needs beyond that.
 
     Creation flow: allauth creates the User at signup, then the user is
     redirected to a "finish your profile" page. Profile is created when
@@ -41,15 +40,11 @@ class Profile(models.Model):
 
     # Public-facing identity. Login is by email (allauth), so this is purely
     # a display/identity field — it lives here, not on User.
-    # Stored and compared lowercase-normalized (see save() below).
     # unique=True enforces the DB-level constraint; the lowercasing in save()
-    # enforces uniquness.
+    # ensures it.
     username = models.CharField(max_length=50, unique=True)
 
-    # Required. Collected at the "finish your profile" step, not at allauth
-    # signup. Used as the source of truth for a listing's ZIP at creation time
-    # (listings copy it in, not live-join it, so a profile ZIP change doesn't
-    # retroactively shift existing listings).
+    # Required. 
     zip_code = models.CharField(max_length=10)
 
     # Optional. Will route through the media app for EXIF stripping and MinIO
