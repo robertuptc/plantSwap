@@ -1,25 +1,19 @@
 from rest_framework import generics
 from .models import Listing
-from .serializers import ListingListSerializer, ListingDetailsSerializer, ListingCreateSerializer, ListingUpdateSerializer
+from .serializers import ListingListSerializer, ListingDetailSerializer, ListingCreateSerializer, ListingUpdateSerializer
 
-# GET /listings/
-class ListingListView(generics.ListAPIView):
+# GET, POST /listings/
+class ListingListCreateView(generics.ListCreateAPIView):
     queryset = Listing.objects.all()
     # queryset = Listing.objects.filter(status=Listing.Status.AVAILABLE)
-    serializer_class = ListingListSerializer
+    
+    def get_serializer_class(self):
+        if self.request.method == "GET":
+            return ListingListSerializer
+        return ListingCreateSerializer
     
     # TODO: To be implemented when access to user is available
     # def get_queryset(self):
-
-# GET /listings/{id}/
-class ListingDetailView(generics.RetrieveAPIView):
-    queryset = Listing.objects.all()
-    serializer_class = ListingDetailsSerializer
-
-# POST /listings/
-class ListingCreateView(generics.CreateAPIView):
-    queryset = Listing.objects.all()
-    serializer_class = ListingCreateSerializer
 
     # TODO: To be impemented when access to user is avaliable
     # This method allows to populate fields to come form the request context(they are implicit), rather than the request body (the form)
@@ -29,10 +23,14 @@ class ListingCreateView(generics.CreateAPIView):
     #         zipcode = self.request.user.zipcode,
     #     )
 
-# PATCH /listings/{id}/
-class ListingUpdateView(generics.UpdateAPIView):
+# GET, PATCH /listings/{id}/
+class ListingDetailUpdateView(generics.RetrieveUpdateAPIView):
     queryset = Listing.objects.all()
-    serializer_class = ListingUpdateSerializer
+
+    def get_serializer_class(self):
+        if self.request.method == "GET":
+            return ListingDetailSerializer
+        return ListingUpdateSerializer
 
 # GET /listings/mine/
 class MyListingsView(generics.ListAPIView):
