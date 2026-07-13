@@ -8,7 +8,7 @@ class ListingListSerializer(serializers.ModelSerializer):
         #TODO: need to add thumbnail/picture
         fields = ['id', 'plant_name']
 
-class ListingDetailsSerializer(serializers.ModelSerializer):
+class ListingDetailSerializer(serializers.ModelSerializer):
     class Meta:
         model = Listing
         #TODO: add owner: id, display_name, profile_photo, rating, swap
