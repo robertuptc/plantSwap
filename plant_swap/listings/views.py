@@ -47,4 +47,3 @@ class MyListingsView(generics.ListAPIView):
         """
         
         return Listing.objects.none()
-    
