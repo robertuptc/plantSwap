@@ -76,10 +76,18 @@ MFA_PASSKEY_LOGIN_ENABLED = True
 MFA_PASSKEY_SIGNUP_ENABLED = True
 
 HEADLESS_ONLY = True
-HEADLESS_TOKEN_STRATEGY = "allauth.headless.tokens.jwt.JWTTokenStrategy"
-# JWT signing: defaults to SECRET_KEY (HS256) unless you configure RS256 keys below
-# HEADLESS_JWT_SIGNING_KEY = env("JWT_SIGNING_KEY", default=None)
-# HEADLESS_JWT_ALG = "HS256"
+HEADLESS_TOKEN_STRATEGY = "allauth.headless.tokens.strategies.jwt.strategy.JWTTokenStrategy"
+HEADLESS_JWT_ALGORITHM = "HS256"  # simpler for a portfolio project, uses SECRET_KEY as fallback
+HEADLESS_JWT_STATEFUL_VALIDATION_ENABLED = True  # logout invalidates token immediately
+
+HEADLESS_FRONTEND_URLS = {
+    "account_signup": "http://localhost:5173/signup",
+    "account_confirm_email": "http://localhost:5173/verify-email/{key}",
+    "account_reset_password": "http://localhost:5173/reset-password",
+    "account_reset_password_from_key": "http://localhost:5173/reset-password/{key}",
+}
+# These point to your React dev server (port 5173 matches your CORS config). 
+# They don't need to actually work yet — allauth just needs them to exist to render email templates.
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [

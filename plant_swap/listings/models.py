@@ -17,10 +17,7 @@ class Listing(models.Model):
         CLOSED = 'CLOSED', 'Closed'
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-
-    # TODO: replace with ForeignKey(Profile) once accounts app models exist
-    owner = models.CharField(max_length=50)
-
+    owner = models.ForeignKey('accounts.Profile', on_delete=models.SET_NULL, null=True)
     plant_name = models.CharField(max_length=150)
     listing_type = models.CharField(max_length=20, choices=ListingType.choices)
 
