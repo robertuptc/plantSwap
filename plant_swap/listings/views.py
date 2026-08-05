@@ -1,5 +1,7 @@
 from rest_framework import generics
 from .models import Listing
+from rest_framework.permissions import IsAuthenticated
+from accounts.permissions import HasProfile
 from .serializers import ListingListSerializer, ListingDetailSerializer, ListingCreateSerializer, ListingUpdateSerializer
 
 # GET, POST /listings/
@@ -36,6 +38,7 @@ class ListingDetailUpdateView(generics.RetrieveUpdateAPIView):
 class MyListingsView(generics.ListAPIView):
     queryset = Listing.objects.all()
     serializer_class = ListingListSerializer
+    # permission_classes = [IsAuthenticated, HasProfile] --> added for testing, can turn back on when ready
     
     def get_queryset(self):
         """

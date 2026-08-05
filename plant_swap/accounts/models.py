@@ -96,35 +96,16 @@ class Profile(models.Model):
     def __str__(self):
         return self.username
 
+    @property
+    def is_active_member(self) -> bool:
+        return self.status == self.Status.ACTIVE
+
     class Meta:
         indexes = [
             # Used when filtering by account state (e.g. moderation queries,
             # ban-check on signup, profileless-user middleware).
             models.Index(fields=["status"]),
         ]
-
-
-# ---------------------------------------------------------------------------
-# NOTE: Listing.owner FK update (in listings/models.py)
-# ---------------------------------------------------------------------------
-# Once this migration runs, swap the Listing model's placeholder CharField:
-#
-#   owner = models.CharField(max_length=255)   # <-- remove this
-#
-# for:
-#
-#   owner = models.ForeignKey(
-#       "accounts.Profile",
-#       on_delete=models.SET_NULL,
-#       null=True,
-#       related_name="listings",
-#   )
-#
-# SET_NULL is correct here. We never hard-delete User or Profile rows, but
-# if we ever do clean up old anonymized accounts, listings survive as
-# ownerless records rather than cascading away. The null=True is required
-# for SET_NULL to work at the DB level.
-# ---------------------------------------------------------------------------
 
 
 # ---------------------------------------------------------------------------
