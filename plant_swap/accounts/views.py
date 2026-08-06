@@ -9,7 +9,7 @@ from .serializers import ProfileSerializer
 
 
 class ProfileView(APIView):
-    authentication_classes = [JWTTokenAuthentication]
+    # authentication_classes = [JWTTokenAuthentication]
     permission_classes = [IsAuthenticated]
 
     def get(self, request):

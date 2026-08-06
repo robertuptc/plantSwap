@@ -46,3 +46,12 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS")
 # In dev this defaulted to localhost:5173; in prod it must be your real
 # frontend origin(s), not a default — same reasoning as ALLOWED_HOSTS.
+
+#--- SMTP Settings ---
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.resend.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'resend'                    
+EMAIL_HOST_PASSWORD = env('RESEND_API_KEY')      
+DEFAULT_FROM_EMAIL = 'noreply@lcplantswap.com'     
