@@ -42,4 +42,3 @@ class ListingUpdateSerializer(serializers.ModelSerializer):
 #         model = Listing
 #         #TODO: add thumbnail
 #         fields = ['id', 'plant_name','status']
-        
